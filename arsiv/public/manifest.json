@@ -1,0 +1,35 @@
+{
+  "id": "/",
+  "name": "Kişisel Arşiv",
+  "short_name": "Kişisel Arşiv",
+  "description": "Kitaplar, filmler, diziler, animeler, yazılar ve alıntılar için kişisel kültürel arşiviniz.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c0e12",
+  "theme_color": "#dcc497",
+  "lang": "tr",
+  "dir": "ltr",
+  "categories": ["books", "lifestyle", "productivity"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

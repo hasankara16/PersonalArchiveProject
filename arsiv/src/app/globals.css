@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== KOYU TEMA (Varsayilan) — Literary Noir ===== */
+:root,
+:root[data-theme="dark"] {
+  /* Arkaplanlar — murekkep komuru */
+  --bg-base:        #0c0e12;
+  --bg-surface:     #111317;
+  --bg-elevated:    #1c1e22;
+  --bg-subtle:      #282a2e;
+
+  /* Metin */
+  --text-primary:   #d1c5ae;
+  --text-secondary: #bcc7de;
+  --text-muted:     #5c6270;
+  --text-inverse:   #0c0e12;
+
+  /* Vurgu — sepya / altin */
+  --accent-primary: #dcc497;
+  --accent-hover:   #e8d4a8;
+  --accent-subtle:  #1a1810;
+
+  /* Sinir — hayalet sinirlar, tonal gecis */
+  --border-default: #222428;
+  --border-subtle:  #181a1e;
+  --border-accent:  #dcc497;
+
+  /* Durum */
+  --status-success: #5a8f6b;
+  --status-error:   #93000a;
+  --status-warning: #8f7a2a;
+  --status-info:    #3a5a8f;
+
+  /* Font */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Lora', 'Times New Roman', serif;
+  --font-mono:    'JetBrains Mono', 'Courier New', monospace;
+}
+
+/* ===== AYDINLIK TEMA ===== */
+:root[data-theme="light"] {
+  /* Arkaplanlar — parsomen / fil disi */
+  --bg-base:        #f0ebe0;
+  --bg-surface:     #e8e2d5;
+  --bg-elevated:    #dfd8c9;
+  --bg-subtle:      #d4ccbb;
+
+  /* Metin */
+  --text-primary:   #1a1c22;
+  --text-secondary: #3a3e50;
+  --text-muted:     #7a7e8a;
+  --text-inverse:   #f0ebe0;
+
+  /* Vurgu */
+  --accent-primary: #8a7040;
+  --accent-hover:   #6e5830;
+  --accent-subtle:  #e8dfc8;
+
+  /* Sinir */
+  --border-default: #c8c2b0;
+  --border-subtle:  #d4ccbb;
+  --border-accent:  #8a7040;
+
+  /* Durum */
+  --status-success: #3d6b30;
+  --status-error:   #8b2e20;
+  --status-warning: #7a6010;
+  --status-info:    #1a3a6b;
+}
+
+/* ===== BASE STYLES ===== */
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text-primary);
+    background-color: var(--bg-base);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    line-height: 1.3;
+  }
+
+  h1 { font-size: 2rem; font-weight: 700; }
+  h2 { font-size: 1.5rem; font-weight: 600; }
+  h3 { font-size: 1.25rem; font-weight: 600; }
+
+  ::selection {
+    background-color: var(--accent-primary);
+    color: var(--text-inverse);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-base);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-default);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+  }
+}
+
+/* ===== UTILITY CLASSES ===== */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .meta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+/* ===== ANIMATIONS ===== */
+@layer utilities {
+  @media (prefers-reduced-motion: no-preference) {
+    .animate-slide-in {
+      animation: slideIn 300ms ease-out;
+    }
+
+    .animate-fade-in {
+      animation: fadeIn 300ms ease-out;
+    }
+
+    .animate-fade-out {
+      animation: fadeOut 300ms ease-in;
+    }
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
